@@ -2,11 +2,12 @@
 Code for identifying and downloading data from the US Geological Survey's (USGS's) EarthExplorer Application.
 
 ### Contents
-*EE*
-- *download* - Functions for downloading data from EarthExplorer.
-- *search* - Functions for building dataset-search and scene-search queries.
-- *security* - A function for securely loging into EarthExplorer.
-*Notebooks*
+**EE**
+- **download** - Functions for downloading data from EarthExplorer.
+- **search** - Functions for building dataset-search and scene-search queries.
+- **security** - A function for securely loging into EarthExplorer.
+
+**Notebooks**
 - [Dataset Search](https://github.com/JWall5/PSD-WEB-EE/blob/master/dataset_search.ipynb) - Queries the EarthExplorer `dataset-search` endpoint for satellite imagery collections, their name, alias, and a variety of other attributes.
 - [Scene Search](https://github.com/JWall5/PSD-WEB-EE/blob/master/scene-search.ipynb) - Queries the EarthExplorer `scene-search` endpoint for satellite images when provided with an area of interest, dataset name (identified by the Dataset Search notebook above), and time constraints.
 - [Downloads](https://github.com/JWall5/PSD-WEB-EE/blob/master/downloads.ipynb) - Downloads data locally from EarthExplorer.
