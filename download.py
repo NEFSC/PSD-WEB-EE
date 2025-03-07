@@ -6,6 +6,7 @@
 import os
 import re
 import time
+import logging
 import datetime
 from zipfile import ZipFile
 
@@ -13,6 +14,15 @@ from zipfile import ZipFile
 import requests
 import json
 
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler("download_log.txt")
+    ]
+)
 
 def unzip_download(zippedfile):
     """ Unzips downloaded data from EarthExplorer.
@@ -117,7 +127,7 @@ def get_product_id(session, dataset_name, entity_id):
     print("Your data are {} bytes in size!".format(rd['filesize']))
     return rd['id']
 
-def download_imagery(session, datasetName, entity_id):
+def download_imagery(session, datasetName, entity_id, attempts=1):
     """ Wrapper function which generates an EarthExplorer product ID,
             requests the download, retrieves the download URL, downloads
             the zip file locally, and then unzips it locally.
@@ -130,11 +140,22 @@ def download_imagery(session, datasetName, entity_id):
         ENTITY ID - Dataset Entity ID which can be retrieved by querying
             against the "scene-search" API endpoint.
     """
-    dataset_id = get_product_id(session, datasetName, entity_id)
-    label, download_id = request_download(session, entity_id, dataset_id)
-    if download_id != 999999999:
-        ready_download_ids = retrieve_download(session, label)
-        zippedfile = download_zip(session, download_id)
-        unzip_download(zippedfile)
-    else:
-        print("Passing...")
+    try:
+        dataset_id = get_product_id(session, datasetName, entity_id)
+        label, download_id = request_download(session, entity_id, dataset_id)
+        if download_id != 999999999:
+            ready_download_ids = retrieve_download(session, label)
+            zippedfile = download_zip(session, download_id)
+            #unzip_download(zippedfile)
+        else:
+            print("Invalid download id recovered, continuing to iterate...")
+    except Exception as e:
+        if attempts < 5:
+            sleep_time = 30 * attempts
+            logging.info(f"Attempt {attempts} for Entity ID {entity_id}: Sleeping for {sleep_time} seconds before retrying...")
+            time.sleep(sleep_time)
+            return download_imagery(session, datasetName, entity_id, attempts + 1)
+        else:
+            logging.error("Failed on Product ID {}".format(entity_id))
+            logging.error("\tThe exception is: {}".format(e))
+            return None

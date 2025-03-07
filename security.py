@@ -19,10 +19,10 @@ def ee_login(session):
         Ref. https://github.com/yannforget/landsatxplore/blob/master/landsatxplore/api.py#L90-L104
     """
     username = input("Enter your username:  ")
-    password = getpass.getpass("Enter your password:  ")
-    payload = {"username": username, "password": password}
+    token = getpass.getpass("Enter your token:  ")
+    payload = {"username": username, "token": token}
     
-    url = "https://m2m.cr.usgs.gov/api/api/json/stable/login"
+    url = "https://m2m.cr.usgs.gov/api/api/json/stable/login-token"
     
     r = session.post(url, json.dumps(payload))
     session.headers["X-Auth-Token"] = r.json().get("data")
