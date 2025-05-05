@@ -1446,3 +1446,25 @@
 2025-03-03 09:45:58,763 - INFO - Attempt 3 for Entity ID WV320240301151642P00: Sleeping for 90 seconds before retrying...
 2025-03-03 09:45:58,772 - INFO - Attempt 3 for Entity ID WV320240301151645P01: Sleeping for 90 seconds before retrying...
 2025-03-03 09:45:58,799 - INFO - Attempt 3 for Entity ID WV320240301151645P00: Sleeping for 90 seconds before retrying...
+2025-03-16 22:48:49,396 - ERROR - No such comm target registered: jupyter.widget.control
+2025-03-16 22:48:49,419 - WARNING - No such comm: 47c22bc7-45c3-4dcd-a0c8-58d0da9bcbbd
+2025-03-17 09:12:37,319 - ERROR - No such comm target registered: jupyter.widget.control
+2025-03-17 09:12:37,325 - WARNING - No such comm: 2ee97759-8806-43c6-84f4-b8ba0828ab75
+2025-04-28 19:37:02,008 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-28 19:37:02,030 - WARNING - No such comm: e6504c5b-4cea-4b2c-b385-112c6db9fcb5
+2025-04-29 01:20:01,292 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-29 01:20:01,297 - WARNING - No such comm: 930ece52-d557-46d1-a490-f3385b50a6f4
+2025-04-29 02:15:57,576 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-29 02:15:57,580 - WARNING - No such comm: 9dae432d-14c0-4253-9287-33c34cf58851
+2025-04-29 03:12:14,325 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-29 03:12:14,330 - WARNING - No such comm: 584285f8-8d63-4463-bad6-02ebd80d9a77
+2025-04-29 03:47:46,882 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-29 03:47:46,885 - WARNING - No such comm: b320d8de-2100-496d-8e18-f5c8dde627b9
+2025-04-29 06:41:26,397 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-29 06:41:26,404 - WARNING - No such comm: f5aa5fe7-b731-4ab5-a60b-c75472901276
+2025-04-29 08:59:57,325 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-29 08:59:57,328 - WARNING - No such comm: 48caa506-d704-4d61-8ece-de58d03affd3
+2025-04-29 10:24:41,314 - INFO - Created 72 records
+2025-04-29 10:25:01,265 - INFO - Created 72 records
+2025-04-30 10:33:46,246 - ERROR - No such comm target registered: jupyter.widget.control
+2025-04-30 10:33:46,252 - WARNING - No such comm: 6661a66b-3e87-4efe-a4a4-59b513f5c216
